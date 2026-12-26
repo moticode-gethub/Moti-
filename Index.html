@@ -16,7 +16,6 @@
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://archive.org" crossorigin>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         /* Default: Academic Purple Glass Edition */
         :root {
@@ -2177,29 +2176,14 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
             --orb-3: #3d4a63;
         }
 
-        /* ===== Admin / Drive upload ===== */
-        .adm-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-        .adm-field-note { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5; margin-top: 0.35rem; }
-        .adm-status-ok { color: var(--accent-3); font-weight: 800; }
-        .adm-status-no { color: var(--danger); font-weight: 800; }
-        .adm-progress-wrap { margin-top: 0.6rem; display: none; }
-        .adm-progress-track { height: 12px; border-radius: 999px; background: var(--bg-pill); border: 1px solid var(--border-glass); overflow: hidden; }
-        .adm-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); transition: width .2s ease; }
-        .adm-progress-label { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.3rem; font-weight: 700; }
-        .adm-radio-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
-        .adm-radio-row label { display: flex; gap: 0.4rem; align-items: center; font-size: 0.84rem; font-weight: 700; background: var(--bg-pill); border: 1px solid var(--border-glass); border-radius: 999px; padding: 0.45rem 0.8rem; cursor: pointer; }
-        .adm-file-info { font-size: 0.8rem; color: var(--accent-2); font-weight: 700; margin-top: 0.35rem; word-break: break-all; }
-        .adm-manage-item { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.55rem 0.7rem; border: 1px solid var(--border-glass); border-radius: 14px; background: var(--bg-pill); margin-bottom: 0.45rem; }
-        .adm-manage-item .adm-mi-title { font-weight: 800; font-size: 0.86rem; }
-        .adm-manage-item .adm-mi-sub { font-size: 0.74rem; color: var(--text-secondary); }
-        .adm-help-pre { white-space: pre-wrap; word-break: break-word; font-size: 0.72rem; background: rgba(0,0,0,0.35); border: 1px solid var(--border-glass); border-radius: 12px; padding: 0.7rem; margin-top: 0.5rem; max-height: 220px; overflow: auto; }
-        .adm-del-btn { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.45); }
-        input.adm-input, select.adm-input, textarea.adm-input { width: 100%; padding: 0.6rem 0.85rem; border-radius: 12px; border: 1px solid var(--border-glass); background: var(--bg-pill); color: var(--text-primary); font: inherit; font-size: 0.88rem; }
-        input[type="file"].adm-input { padding: 0.5rem; }
+        /* ===== Shared form styles (translate & browser pages) ===== */
+        .gt-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+        .gt-note { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5; margin-top: 0.35rem; }
+        input.gt-input, select.gt-input, textarea.gt-input { width: 100%; padding: 0.6rem 0.85rem; border-radius: 12px; border: 1px solid var(--border-glass); background: var(--bg-pill); color: var(--text-primary); font: inherit; font-size: 0.88rem; }
 
         /* ===== In-app web browser (iframe) ===== */
         .web-frame-wrap { margin-top: 0.8rem; border: 1px solid var(--border-glass); border-radius: 16px; overflow: hidden; background: #fff; }
-        .web-frame-wrap iframe { width: 100%; height: 68vh; min-height: 420px; border: 0; display: block; background: #fff; }
+        .web-frame-wrap iframe { width: 100%; height: 86vh; height: 86dvh; min-height: 620px; border: 0; display: block; background: #fff; }
         .web-bar-row { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
         .web-bar-row input[type="text"] { flex: 1; min-width: 180px; }
         .web-bookmark-chip { display: inline-flex; align-items: center; gap: 0.35rem; }
@@ -2218,6 +2202,62 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
         @media (max-width: 560px) {
             .top-bar-right .circle-icon-btn { width: 33px; height: 33px; font-size: 0.82rem; }
             .top-bar-right { gap: 0.25rem; }
+        }
+
+        /* ===== Works on every device: phones, tablets, desktops ===== */
+        html { -webkit-text-size-adjust: 100%; }
+        img, iframe, video { max-width: 100%; }
+        .app-bottom-dock-wrap { padding-bottom: env(safe-area-inset-bottom); }
+        .web-frame-wrap:fullscreen { width: 100%; height: 100%; border-radius: 0; background: #000; }
+        .web-frame-wrap:fullscreen iframe { height: 100%; min-height: 0; }
+
+        @media (min-width: 1400px) {
+            .app-shell, .app-top-bar { max-width: min(1220px, 94vw); }
+            .web-frame-wrap iframe { height: 82vh; height: 82dvh; }
+        }
+
+        @media (max-width: 900px) {
+            .app-bottom-dock { max-width: 94vw; }
+            .glass-card { padding: 0.95rem; }
+        }
+
+        @media (max-width: 768px) {
+            /* 16px+ inputs stop iOS Safari auto-zoom on focus */
+            input, select, textarea { font-size: 16px !important; }
+            .app-top-bar { max-width: 98vw; }
+            .app-shell { max-width: 98vw; padding-left: 0.6rem; padding-right: 0.6rem; }
+            .top-page-title { font-size: 0.95rem; }
+            .top-bar-right { gap: 0.28rem; }
+            .top-bar-right .circle-icon-btn { width: 33px; height: 33px; font-size: 0.82rem; }
+            .web-frame-wrap iframe { height: 75vh; height: 75dvh; min-height: 480px; }
+            .tk-drive-frame, .book-drive-frame { height: 58vh; height: 58dvh; }
+            .web-bar-row input[type="text"] { min-width: 130px; }
+        }
+
+        @media (max-width: 560px) {
+            .top-page-title { font-size: 0.9rem; }
+            .top-bar-right .circle-icon-btn { width: 31px; height: 31px; font-size: 0.78rem; }
+            .circle-icon-btn { width: 34px; height: 34px; }
+            .glass-card { padding: 0.82rem; }
+            .btn { min-height: 42px; }
+            .app-chip { min-height: 36px; }
+            .web-frame-wrap iframe { height: 72vh; height: 72dvh; min-height: 420px; }
+            .section-heading-lg { font-size: 1.28rem; }
+        }
+
+        @media (max-width: 380px) {
+            .top-page-title { font-size: 0.84rem; }
+            .top-bar-right { gap: 0.2rem; }
+            .top-bar-right .circle-icon-btn { width: 29px; height: 29px; font-size: 0.72rem; }
+            .top-bar-left { gap: 0.35rem; }
+            .dock-tab { font-size: 0.56rem; }
+            .dock-tab i { font-size: 0.82rem; }
+            .hero-stat-tiles { gap: 0.35rem; }
+        }
+
+        @media (pointer: coarse) {
+            .btn, .circle-icon-btn, .app-chip { min-height: 40px; }
+            .dock-tab { min-height: 44px; }
         }
     </style>
 </head>
@@ -2252,9 +2292,6 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
                 </button>
                 <button type="button" class="circle-icon-btn" onclick="switchMainPage('translate')" aria-label="Translate">
                     <i class="fas fa-language"></i>
-                </button>
-                <button type="button" class="circle-icon-btn" onclick="switchMainPage('admin')" aria-label="Admin">
-                    <i class="fas fa-user-shield"></i>
                 </button>
                 <button type="button" class="circle-icon-btn" onclick="switchMainPage('settings')" aria-label="Settings">
                     <i class="fas fa-cog"></i>
@@ -2448,11 +2485,12 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
                     <button type="button" class="btn btn-primary" onclick="gtbWebGo()"><i class="fas fa-arrow-right"></i> Go</button>
                     <button type="button" class="circle-icon-btn" onclick="gtbWebHome()" aria-label="Home page" title="Browser home"><i class="fas fa-house"></i></button>
                     <button type="button" class="circle-icon-btn" onclick="gtbWebBookmark()" aria-label="Bookmark" title="Bookmark this site"><i class="fas fa-bookmark"></i></button>
+                    <button type="button" class="circle-icon-btn" onclick="gtbWebFullscreen()" aria-label="Fullscreen website" title="Fullscreen"><i class="fas fa-expand"></i></button>
                     <a class="circle-icon-btn" id="webOpenExternal" href="https://en.wikipedia.org" target="_blank" rel="noopener noreferrer" aria-label="Open outside app" title="Open outside the app"><i class="fas fa-arrow-up-right-from-square"></i></a>
                 </div>
                 <div class="chips-row" id="webPresetChips" style="margin-top: 0.6rem;"></div>
                 <div id="webBookmarks" style="margin-top: 0.5rem;"></div>
-                <div class="web-frame-wrap">
+                <div class="web-frame-wrap" id="webFrameWrap">
                     <iframe id="webFrame" title="Website inside the app" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation" referrerpolicy="no-referrer" loading="lazy"></iframe>
                 </div>
                 <p class="tool-note" id="webFrameStatus">Browser qophaa'aa jira...</p>
@@ -2635,9 +2673,6 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
                     </button>
                     <button type="button" class="btn btn-secondary" onclick="switchMainPage('translate')">
                         <i class="fas fa-language"></i> <span data-i18n="nav_translate">Translate</span>
-                    </button>
-                    <button type="button" class="btn btn-secondary" onclick="switchMainPage('admin')">
-                        <i class="fas fa-user-shield"></i> <span data-i18n="nav_admin">Admin</span>
                     </button>
                 </div>
             </div>
@@ -3178,8 +3213,8 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
                 <h2 class="section-heading-lg" style="font-size: 1.5rem; margin-bottom: 0.35rem;">Translate Everything <span style="font-size: 0.8rem; color: var(--text-secondary);">· Waa hunda hiiki</span></h2>
                 <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.7rem;">Afaan barbaadan filadhu — app kana keessatti wanti hundi gara afaan sanaatti ni jijjiirama (Google Translate). Yoo deebisuuf fedha qabda, "Restore original" tuquun ni deebi'a.</p>
                 <div class="form-group">
-                    <label for="gtLangSelect">Afaan / Language</label>
-                    <select id="gtLangSelect" class="adm-input">
+                    <label for="gtLangSelect">Afaan / Language — addunyaa hunda (all world languages)</label>
+                    <select id="gtLangSelect" class="gt-input">
                         <option value="om">Afaan Oromoo</option>
                         <option value="am">አማርኛ (Amharic)</option>
                         <option value="en" selected>English</option>
@@ -3202,20 +3237,20 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
                         <option value="id">Bahasa Indonesia</option>
                     </select>
                 </div>
-                <div class="adm-row">
+                <div class="gt-row">
                     <button type="button" class="btn btn-primary" onclick="gtbApplyGoogleTranslate()"><i class="fas fa-language"></i> Translate the whole app</button>
                     <button type="button" class="btn btn-secondary" onclick="gtbRestoreOriginal()"><i class="fas fa-rotate-left"></i> Restore original</button>
                 </div>
-                <p class="adm-field-note" id="gtStatus"></p>
+                <p class="gt-note" id="gtStatus"></p>
                 <div id="google_translate_element" aria-label="Google Translate widget"></div>
             </div>
 
             <div class="glass-card">
                 <h3 class="section-heading-lg" style="font-size: 1.15rem; margin-bottom: 0.3rem;"><i class="fas fa-pen-to-square" style="color: var(--accent-1);"></i> Text Translator · Barreeffama Hiiki</h3>
                 <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Wanta tokko barreessi — gara afaan barbaadanitti hiikama, sagaleen dhagahuu ni danda'ama.</p>
-                <textarea id="xlateInput" class="adm-input" rows="4" placeholder="Text to translate... / Wanta hiikamu barreeffi..." aria-label="Text to translate"></textarea>
+                <textarea id="xlateInput" class="gt-input" rows="4" placeholder="Text to translate... / Wanta hiikamu barreeffi..." aria-label="Text to translate"></textarea>
                 <div class="xlate-row">
-                    <select id="xlateFrom" class="adm-input" aria-label="From language">
+                    <select id="xlateFrom" class="gt-input" aria-label="From language">
                         <option value="en" selected>English</option>
                         <option value="om">Afaan Oromoo</option>
                         <option value="am">አማርኛ</option>
@@ -3227,7 +3262,7 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
                         <option value="es">Español</option>
                     </select>
                     <button type="button" class="circle-icon-btn" onclick="gtbTextSwap()" aria-label="Swap languages" title="Swap"><i class="fas fa-arrow-right-arrow-left"></i></button>
-                    <select id="xlateTo" class="adm-input" aria-label="To language">
+                    <select id="xlateTo" class="gt-input" aria-label="To language">
                         <option value="om" selected>Afaan Oromoo</option>
                         <option value="am">አማርኛ</option>
                         <option value="en">English</option>
@@ -3239,178 +3274,14 @@ html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
                         <option value="es">Español</option>
                     </select>
                 </div>
-                <div class="adm-row">
+                <div class="gt-row">
                     <button type="button" class="btn btn-primary" onclick="gtbTextTranslate()"><i class="fas fa-language"></i> Hiiki / Translate</button>
                     <button type="button" class="btn btn-secondary" onclick="gtbSpeakText()"><i class="fas fa-volume-high"></i> Dhagahi / Listen</button>
                     <button type="button" class="btn btn-secondary" onclick="gtbCopyTranslated()"><i class="fas fa-copy"></i> Copy</button>
                 </div>
-                <p class="adm-field-note" id="xlateStatus"></p>
+                <p class="gt-note" id="xlateStatus"></p>
                 <label for="xlateOutput" style="font-size: 0.82rem; font-weight: 800; display: block; margin: 0.6rem 0 0.3rem;">Result · Bu'aa</label>
-                <textarea id="xlateOutput" class="adm-input" rows="4" readonly placeholder="Hiikni asitti mul'ata..." aria-label="Translation result"></textarea>
-            </div>
-        </section>
-
-        <!-- ================= ADMIN PAGE (password-gated, password is hashed — never plain text in this file) ================= -->
-        <section id="adminSection" class="app-page">
-            <div class="glass-card" id="adminLockCard">
-                <div class="category-badge"><i class="fas fa-user-shield"></i> ADMIN ONLY</div>
-                <h2 class="section-heading-lg" style="font-size: 1.5rem; margin-bottom: 0.35rem;">Admin Panel <span style="font-size: 0.8rem; color: var(--text-secondary);">· Kan Adminii qofa</span></h2>
-                <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.7rem;">Page kana banuuf password gasi. Password-iin plain text-in file kana keessa hin jiru — hash (icciitiin) qofa tu keessatti kuufama, namni biraa code ilaalee arguu hin danda'u.</p>
-                <div class="form-group">
-                    <label for="adminPassInput">Password</label>
-                    <div class="pw-field" style="position: relative;">
-                        <input type="password" id="adminPassInput" class="adm-input" placeholder="Admin password galchi" autocomplete="current-password" onkeydown="if(event.key==='Enter')gtbAdminUnlock()">
-                        <button type="button" data-target="adminPassInput" onclick="togglePasswordVisibility(this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
-                    </div>
-                </div>
-                <button type="button" class="btn btn-primary btn-full" onclick="gtbAdminUnlock()"><i class="fas fa-lock-open"></i> Bani / Unlock</button>
-                <p class="adm-status-no" id="adminLockMsg" style="margin-top: 0.5rem;"></p>
-                <p class="adm-field-note">Hojii xumurtaniin "Lock" tuquun page cufaa. Session-iin tab kana qofa keessatti jiraata — tab cufanii yoo banan cufamee deebi'a.</p>
-            </div>
-
-            <div id="adminPanelWrap" hidden>
-                <div class="glass-card">
-                    <div class="section-heading-row" style="margin-bottom: 0.3rem;">
-                        <h2 class="section-heading-lg" style="margin-bottom: 0;">Admin Panel</h2>
-                        <button type="button" class="btn btn-secondary" onclick="gtbAdminLock()"><i class="fas fa-lock"></i> Lock · Cufi</button>
-                    </div>
-                    <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0.7rem;">Beeksisa, kitaaba, audio fi video upload gochuu, kan upload ta'e ilaaluu fi balleessuu ni dandeessa. File filannoo keetii irraa <strong>appuma kana keessatti</strong> upload gochuu dandeessa.</p>
-                    <div class="adm-row">
-                        <span class="status-pill"><i class="fas fa-book"></i> <span id="admStatBooks">0</span> Books</span>
-                        <span class="status-pill"><i class="fas fa-photo-film"></i> <span id="admStatMedia">0</span> Audio/Video</span>
-                        <span class="status-pill"><i class="fas fa-bullhorn"></i> <span id="admStatAnn">0</span> Announcements</span>
-                    </div>
-                </div>
-
-                <div class="glass-card">
-                    <h3 class="section-heading-lg" style="font-size: 1.15rem; margin-bottom: 0.3rem;"><i class="fab fa-google-drive" style="color: var(--accent-1);"></i> Google Drive <span style="font-size: 0.78rem; color: var(--text-secondary);">· File achitti ol-ba'a, app keessatti banama</span></h3>
-                    <p class="adm-field-note" id="driveStatus">Drive hin qophaa'amne. File upload gochuuf Drive qopheessi yookiin link Drive keetti upload goote paste godhi.</p>
-                    <div class="form-group">
-                        <label for="driveClientIdInput">Google OAuth Client ID (admin qofa — device kana qofa irratti kuufama)</label>
-                        <input type="text" id="driveClientIdInput" class="adm-input" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off">
-                    </div>
-                    <div class="form-group">
-                        <label for="driveFolderInput">Drive Folder ID (optional — foldeera tokkoof)</label>
-                        <input type="text" id="driveFolderInput" class="adm-input" placeholder="Folder ID (optional)" autocomplete="off">
-                    </div>
-                    <div class="adm-row">
-                        <button type="button" class="btn btn-primary" id="driveConnectBtn" onclick="gtbDriveConnect()"><i class="fab fa-google-drive"></i> Connect Google Drive</button>
-                        <button type="button" class="btn btn-secondary" onclick="gtbSaveDriveSettings()"><i class="fas fa-floppy-disk"></i> Save settings</button>
-                        <button type="button" class="btn btn-secondary" onclick="gtbDriveDisconnect()"><i class="fas fa-right-from-bracket"></i> Disconnect</button>
-                    </div>
-                    <details style="margin-top: 0.7rem;">
-                        <summary style="cursor: pointer; font-weight: 800; font-size: 0.86rem;"><i class="fas fa-circle-question"></i> Client ID akkamitti arganna? (one-time setup)</summary>
-                        <p class="adm-field-note">1) <span class="mono">console.cloud.google.com</span> seeni → project filadhu → APIs &amp; Services → Google Drive API "Enable" godhi.<br>2) Credentials → Create OAuth client ID → Web application → Authorized JavaScript origins keessatti website teetti (file:// yookiin domain) dabali.<br>3) Client ID argame asitti paste godhii "Save settings" tuqi, achiin "Connect Google Drive" tuqi. Secret-iin barreeffamu hin qabu — Client ID qofa.</p>
-                    </details>
-                </div>
-
-                <div class="glass-card">
-                    <h3 class="section-heading-lg" style="font-size: 1.15rem; margin-bottom: 0.3rem;"><i class="fas fa-cloud-arrow-up" style="color: var(--accent-1);"></i> Upload <span style="font-size: 0.78rem; color: var(--text-secondary);">· Beeksisa / Kitaaba / Audio / Video</span></h3>
-                    <div class="form-group">
-                        <label for="admType">Wanta upload-ta'u / Type</label>
-                        <select id="admType" class="adm-input" onchange="gtbAdminTypeChanged()">
-                            <option value="announcement">📢 Beeksisa (Announcement)</option>
-                            <option value="book">📚 Kitaaba (Book)</option>
-                            <option value="audio">🎧 Audio</option>
-                            <option value="video">🎬 Video</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="admTitle">* Mata-duree / Title</label>
-                        <input type="text" id="admTitle" class="adm-input" placeholder="Mata-duree galchi">
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group" id="admAuthorRow">
-                            <label for="admAuthor" id="admAuthorLabel">Author / Ogummaa</label>
-                            <input type="text" id="admAuthor" class="adm-input" placeholder="Author / speaker">
-                        </div>
-                        <div class="form-group">
-                            <label for="admLanguage">Afaan / Language</label>
-                            <select id="admLanguage" class="adm-input">
-                                <option value="English">English</option>
-                                <option value="Afaan Oromoo">Afaan Oromoo</option>
-                                <option value="Amharic (አማርኛ)">አማርኛ (Amharic)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group" id="admCategoryRow">
-                        <label for="admCategory">Gosa / Category</label>
-                        <select id="admCategory" class="adm-input">
-                            <option value="Natural Sciences">Natural Sciences (STEM)</option>
-                            <option value="Mathematics &amp; IT">Mathematics &amp; IT</option>
-                            <option value="Social Sciences &amp; History">Social Sciences &amp; History</option>
-                            <option value="Languages &amp; Literature">Languages &amp; Literature</option>
-                            <option value="National Exams &amp; Guides">National Exams &amp; Guides</option>
-                            <option value="Garaagaraa (Miscellaneous)">Garaagaraa (Other)</option>
-                        </select>
-                    </div>
-                    <div class="form-row" id="admAnnounceFields" hidden>
-                        <div class="form-group">
-                            <label for="admEventDate">Guyyaa / Date</label>
-                            <input type="text" id="admEventDate" class="adm-input" placeholder="e.g. Friday, ...">
-                        </div>
-                        <div class="form-group">
-                            <label for="admLocation">Iddoo / Location</label>
-                            <input type="text" id="admLocation" class="adm-input" placeholder="e.g. School hall">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="admDesc" id="admDescLabel">Ibsa / Body</label>
-                        <textarea id="admDesc" class="adm-input" rows="4" placeholder="Ibsa barreessi..."></textarea>
-                    </div>
-                    <div class="form-group" id="admCoverRow">
-                        <label>Suuraa / Cover image (optional)</label>
-                        <div class="adm-row" style="align-items: stretch;">
-                            <input type="text" id="admCoverUrl" class="adm-input" placeholder="Suuraa URL paste godhi (https://...)" style="flex: 1;">
-                            <span style="font-weight: 800; font-size: 0.8rem; color: var(--text-secondary);">yookiin</span>
-                            <input type="file" id="admCoverFile" class="adm-input" accept="image/*" style="flex: 1;">
-                        </div>
-                    </div>
-
-                    <label style="font-size: 0.84rem; font-weight: 800; display: block; margin-top: 0.4rem;">File (kitaaba/audio/video) — file kamiyyuu, hanga daangaa malee:</label>
-                    <div class="adm-radio-row">
-                        <label><input type="radio" name="admSource" value="file" checked onchange="gtbAdminSourceChanged()"> 📁 File device kiyyaa irraa → Google Drive</label>
-                        <label><input type="radio" name="admSource" value="url" onchange="gtbAdminSourceChanged()"> 🔗 Link paste godhi</label>
-                    </div>
-                    <div id="admFileRow">
-                        <input type="file" id="admFileInput" class="adm-input" aria-label="Choose file to upload">
-                        <p class="adm-file-info" id="admFileInfo"></p>
-                        <p class="adm-field-note">Daangaan file size hin jiru — PDF, MP4, MP3, DOCX... file kamiyyuu. Drive qophaa'ee yoo ta'e achitti ol-ba'a; hin qophaa'amne ta'e link paste godhuu filadhu.</p>
-                    </div>
-                    <div id="admUrlRow" hidden>
-                        <input type="text" id="admUrlInput" class="adm-input" placeholder="Google Drive link yookiin https:// link paste godhi">
-                        <p class="adm-field-note">Drive keessatti file upload gootee "Anyone with the link" godhi, link sana asitti paste godhi. Video/audio/kitaabni app keessattuma banama.</p>
-                    </div>
-                    <div class="adm-progress-wrap" id="admProgressWrap">
-                        <div class="adm-progress-track"><div class="adm-progress-bar" id="admProgressBar"></div></div>
-                        <p class="adm-progress-label" id="admProgressLabel">Uploading...</p>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-full" id="admUploadBtn" onclick="gtbAdminSubmit()" style="margin-top: 0.8rem;"><i class="fas fa-cloud-arrow-up"></i> Upload godhi / Publish</button>
-                    <p class="adm-field-note" id="admUploadMsg"></p>
-                </div>
-
-                <div class="glass-card">
-                    <h3 class="section-heading-lg" style="font-size: 1.15rem; margin-bottom: 0.3rem;"><i class="fas fa-trash-can" style="color: var(--accent-1);"></i> Manage &amp; Delete <span style="font-size: 0.78rem; color: var(--text-secondary);">· Kan upload ta'e balleessi</span></h3>
-                    <div class="adm-row" style="margin-bottom: 0.6rem;">
-                        <input type="text" id="admManageSearch" class="adm-input" placeholder="Barbaadi / Search uploaded items..." style="flex: 1;" oninput="gtbRenderAdminManage()">
-                        <select id="admManageFilter" class="adm-input" style="max-width: 190px;" onchange="gtbRenderAdminManage()">
-                            <option value="all">All</option>
-                            <option value="book">Books</option>
-                            <option value="announcement">Announcements</option>
-                            <option value="audio">Audio</option>
-                            <option value="video">Video</option>
-                        </select>
-                    </div>
-                    <div id="admManageList"></div>
-                </div>
-
-                <div class="glass-card">
-                    <h3 class="section-heading-lg" style="font-size: 1.05rem; margin-bottom: 0.25rem;"><i class="fas fa-shield-halved"></i> Firestore Security (admin qofa write gochuuf)</h3>
-                    <p class="adm-field-note">Admin-iin Google-account isaatiin Drive connect yoo godhe, Firebase-sign-in-is ni raawwatama. Rules armaan gadii Firestore Rules keessatti kaa'i yoo fedha qabda:</p>
-                    <pre class="adm-help-pre">match /books/{id}        { allow read: if true; allow write: if request.auth != null; }
-match /announcements/{id} { allow read: if true; allow write: if request.auth != null; }
-match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != null; }</pre>
-                </div>
+                <textarea id="xlateOutput" class="gt-input" rows="4" readonly placeholder="Hiikni asitti mul'ata..." aria-label="Translation result"></textarea>
             </div>
         </section>
 
@@ -3854,8 +3725,8 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber, updateProfile, updatePassword, reauthenticateWithCredential, linkWithCredential, EmailAuthProvider, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithCredential } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, updateDoc, setDoc, getDoc, getDocs, doc, onSnapshot, query, where, increment, arrayUnion, arrayRemove, writeBatch, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber, updateProfile, updatePassword, reauthenticateWithCredential, linkWithCredential, EmailAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, updateDoc, setDoc, getDoc, getDocs, doc, onSnapshot, query, where, increment, arrayUnion, arrayRemove, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // ORIGINAL BACKEND CONFIGURATION (UNCHANGED)
         const firebaseConfig = {
@@ -4294,7 +4165,6 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
                 theme_black_liquid: "Black Liquid (Dark)",
                 nav_tools: "Study Tools",
                 nav_translate: "Translate",
-                nav_admin: "Admin",
                 theme_sepia: "Sepia",
                 theme_light: "Light",
                 theme_ministry: "Academic Glass",
@@ -4680,7 +4550,6 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
                 theme_black_liquid: "Black Liquid (Bulbaa Gurraacha)",
                 nav_tools: "Meeshaa Barnootaa",
                 nav_translate: "Hiiki",
-                nav_admin: "Admin",
                 theme_sepia: "Sepia",
                 theme_light: "Light",
                 theme_ministry: "Academic Glass",
@@ -5066,7 +4935,6 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
                 theme_black_liquid: "ጥቁር ፈሳሽ (ጨለማ)",
                 nav_tools: "የመማሪያ መሳሪያዎች",
                 nav_translate: "ትርጉም",
-                nav_admin: "አስተዳዳሪ",
                 theme_sepia: "Sepia",
                 theme_light: "Light",
                 theme_ministry: "Academic Glass",
@@ -6138,7 +6006,6 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
                 guide: t('nav_guide'),
                 tools: t('nav_tools'),
                 translate: t('nav_translate'),
-                admin: t('nav_admin')
             };
             if (titleEl) titleEl.textContent = pageTitleMap[pageKey] || t('nav_home');
             if (backBtn) {
@@ -6167,8 +6034,7 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
                 formulas: 'formulasSection',
                 guide: 'guideSection',
                 tools: 'toolsSection',
-                translate: 'translateSection',
-                admin: 'adminSection'
+                translate: 'translateSection'
             };
 
             Object.values(sections).forEach(secId => {
@@ -6201,8 +6067,7 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
                 formulas: null,
                 guide: null,
                 tools: null,
-                translate: null,
-                admin: null
+                translate: null
             };
 
             document.querySelectorAll('.dock-tab').forEach(btn => btn.classList.remove('active'));
@@ -10372,206 +10237,7 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
         // ---- Print formula sheet ----
         document.getElementById('printFormulasBtn')?.addEventListener('click', () => window.print());
 
-        // ================= ADMIN PAGE (password-gated) + GOOGLE DRIVE UPLOAD =================
-        // Password is NEVER stored as plain text in this file: only a salted SHA-256 hash is kept.
-        const GTB_ADMIN_SALT = '91040780c872f9728c3c84f1488269d3';
-        const GTB_ADMIN_HASH = '95df6364a0a090328f26d31fb3b4c5710a73d1807c204d839896a0957b66d869';
-        let gtbAdminFailCount = 0;
-        let gtbAdminLockUntil = 0;
-        let gtbAdminTimer = null;
-        let gtbDriveToken = null;
-        let gtbDriveTokenClient = null;
-        let gtbDriveClientMobile = '';
-        let gtbDriveEmail = '';
-
-        async function gtbSha256Hex(text) {
-            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-            return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function gtbAdminIsUnlocked() {
-            try { return sessionStorage.getItem('gtb_admin_unlocked') === '1'; } catch (e) { return false; }
-        }
-
-        function gtbAdminShowPanel() {
-            const lockCard = document.getElementById('adminLockCard');
-            const wrap = document.getElementById('adminPanelWrap');
-            if (lockCard) lockCard.style.display = 'none';
-            if (wrap) wrap.hidden = false;
-            gtbMergeAdminLocalItems();
-            gtbRenderAdminManage();
-            gtbDriveUpdateStatus();
-        }
-
-        window.gtbAdminUnlock = async function () {
-            const inp = document.getElementById('adminPassInput');
-            const msg = document.getElementById('adminLockMsg');
-            if (!inp) return;
-            if (Date.now() < gtbAdminLockUntil) {
-                const secs = Math.ceil((gtbAdminLockUntil - Date.now()) / 1000);
-                if (msg) msg.textContent = 'Yeroo gabaabaa keessatti try gochuu hin dandeessu. Seconds: ' + secs;
-                return;
-            }
-            const entered = inp.value || '';
-            if (!entered) { if (msg) msg.textContent = 'Password galchi.'; return; }
-            let ok = false;
-            try { ok = (await gtbSha256Hex(GTB_ADMIN_SALT + entered)) === GTB_ADMIN_HASH; } catch (e) { console.warn(e); }
-            if (ok) {
-                try { sessionStorage.setItem('gtb_admin_unlocked', '1'); } catch (e) {}
-                inp.value = '';
-                gtbAdminFailCount = 0;
-                if (msg) msg.textContent = '';
-                gtbAdminShowPanel();
-                showToast('Admin page banameera.');
-                if (gtbAdminTimer) clearTimeout(gtbAdminTimer);
-                gtbAdminTimer = setTimeout(() => window.gtbAdminLock(), 15 * 60 * 1000);
-            } else {
-                gtbAdminFailCount += 1;
-                inp.value = '';
-                if (gtbAdminFailCount >= 5) {
-                    gtbAdminLockUntil = Date.now() + 30000;
-                    gtbAdminFailCount = 0;
-                    if (msg) msg.textContent = 'Yaalii 5 dogoggora. 30 seconds cufameera.';
-                } else if (msg) {
-                    msg.textContent = 'Password dogoggora (Wrong password) - ' + gtbAdminFailCount + '/5';
-                }
-            }
-        };
-
-        window.gtbAdminLock = function () {
-            try { sessionStorage.removeItem('gtb_admin_unlocked'); } catch (e) {}
-            if (gtbAdminTimer) clearTimeout(gtbAdminTimer);
-            const lockCard = document.getElementById('adminLockCard');
-            const wrap = document.getElementById('adminPanelWrap');
-            if (wrap) wrap.hidden = true;
-            if (lockCard) lockCard.style.display = '';
-            const inp = document.getElementById('adminPassInput');
-            if (inp) inp.value = '';
-            showToast('Admin page cufameera.');
-        };
-
-        // ----- Google Drive (client-side only, no server needed) -----
-        function gtbDriveUpdateStatus() {
-            const el = document.getElementById('driveStatus');
-            if (!el) return;
-            if (gtbDriveToken) {
-                el.innerHTML = 'Drive qophaa\'eera: <span class="adm-status-ok">' + escapeHtml(gtbDriveEmail || 'Google account') + '</span> — file yoo upload-ta\'u achitti ol-ba\'a.';
-            } else {
-                const cid = localStorage.getItem('gtb_drive_client_id') || '';
-                el.innerHTML = cid
-                    ? 'Drive hin connect ta\'ne. <strong>Connect Google Drive</strong> tuqi.'
-                    : 'Drive hin qophaa\'amne. Client ID galchii connect gochuu dandeessa, yookiin link paste godhuu filadhu.';
-            }
-        }
-
-        window.gtbSaveDriveSettings = function () {
-            const cid = (document.getElementById('driveClientIdInput')?.value || '').trim();
-            const folder = (document.getElementById('driveFolderInput')?.value || '').trim();
-            localStorage.setItem('gtb_drive_client_id', cid);
-            localStorage.setItem('gtb_drive_folder', folder);
-            gtbDriveClientMobile = '';
-            showToast(cid ? 'Drive settings kuufameera (device kana qofa).' : 'Client ID haquufameera.');
-            gtbDriveUpdateStatus();
-        };
-
-        window.gtbDriveConnect = function () {
-            const cidInput = document.getElementById('driveClientIdInput');
-            const cid = (cidInput?.value || '').trim() || (localStorage.getItem('gtb_drive_client_id') || '');
-            if (!cid) {
-                showToast('Google OAuth Client ID galchi, achiin Save settings tuqi.');
-                cidInput?.focus();
-                return;
-            }
-            if (!window.google || !google.accounts || !google.accounts.oauth2) {
-                showToast('Google script hin fe\'amne — internet bani, achiin irra deebi\'ii yaali.');
-                return;
-            }
-            localStorage.setItem('gtb_drive_client_id', cid);
-            if (!gtbDriveTokenClient || gtbDriveClientMobile !== cid) {
-                gtbDriveClientMobile = cid;
-                gtbDriveTokenClient = google.accounts.oauth2.initTokenClient({
-                    client_id: cid,
-                    scope: 'https://www.googleapis.com/auth/drive.file',
-                    callback: async (resp) => {
-                        if (!resp || resp.error || !resp.access_token) {
-                            showToast('Drive connect hin milkaa\'amne: ' + (resp?.error || 'unknown'));
-                            return;
-                        }
-                        gtbDriveToken = resp.access_token;
-                        try {
-                            const infoRes = await fetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: { Authorization: 'Bearer ' + gtbDriveToken } });
-                            if (infoRes.ok) { const info = await infoRes.json(); gtbDriveEmail = info.email || ''; }
-                        } catch (e) {}
-                        gtbDriveUpdateStatus();
-                        showToast('Google Drive qophaa\'eera.');
-                        try {
-                            if (auth) {
-                                const cred = GoogleAuthProvider.credential(null, gtbDriveToken);
-                                await signInWithCredential(auth, cred);
-                            }
-                        } catch (fbErr) { console.warn('Firebase Google sign-in skipped:', fbErr?.code || fbErr); }
-                    }
-                });
-            }
-            gtbDriveTokenClient.requestAccessToken({ prompt: gtbDriveToken ? '' : 'consent' });
-        };
-
-        window.gtbDriveDisconnect = function () {
-            const token = gtbDriveToken;
-            gtbDriveToken = null;
-            gtbDriveEmail = '';
-            try { if (token && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(token, () => {}); } catch (e) {}
-            gtbDriveUpdateStatus();
-            showToast('Drive disconnect ta\'eera.');
-        };
-
-        async function gtbDriveUploadFile(file, onProgress) {
-            if (!gtbDriveToken) throw new Error('Google Drive hin qophaa\'amne. Client ID galchii Connect tuqi, yookiin link paste godhi.');
-            const folderId = (localStorage.getItem('gtb_drive_folder') || '').trim();
-            const meta = { name: file.name, mimeType: file.type || 'application/octet-stream' };
-            if (folderId) meta.parents = [folderId];
-            const initRes = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable', {
-                method: 'POST',
-                headers: {
-                    Authorization: 'Bearer ' + gtbDriveToken,
-                    'Content-Type': 'application/json',
-                    'X-Upload-Content-Type': meta.mimeType,
-                    'X-Upload-Content-Length': String(file.size)
-                },
-                body: JSON.stringify(meta)
-            });
-            if (!initRes.ok) throw new Error('Drive upload jalqabuu hin dandeenye (HTTP ' + initRes.status + ').');
-            const sessionUrl = initRes.headers.get('Location');
-            if (!sessionUrl) throw new Error('Drive upload session hin argamne.');
-            return await new Promise((resolve, reject) => {
-                const xhr = new XMLHttpRequest();
-                xhr.open('PUT', sessionUrl);
-                xhr.upload.onprogress = (e) => { if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100)); };
-                xhr.onload = async () => {
-                    try {
-                        if (xhr.status < 200 || xhr.status >= 300) { reject(new Error('Drive upload failed (HTTP ' + xhr.status + ').')); return; }
-                        const data = JSON.parse(xhr.responseText || '{}');
-                        const id = data.id;
-                        try {
-                            await fetch('https://www.googleapis.com/drive/v3/files/' + id + '/permissions', {
-                                method: 'POST',
-                                headers: { Authorization: 'Bearer ' + gtbDriveToken, 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ role: 'reader', type: 'anyone' })
-                            });
-                        } catch (e) { console.warn('Drive share skipped:', e); }
-                        resolve({
-                            id,
-                            webViewLink: data.webViewLink || ('https://drive.google.com/file/d/' + id + '/view'),
-                            webContentLink: 'https://drive.google.com/uc?export=download&id=' + id
-                        });
-                    } catch (err) { reject(err); }
-                };
-                xhr.onerror = () => reject(new Error('Network error during Drive upload.'));
-                xhr.send(file);
-            });
-        }
-
-        // ----- Document/link helpers (used by viewers too) -----
+        // ================= GOOGLE DRIVE LINK HELPERS (in-app playback of Drive-linked books/media) =================
         function gtbDriveId(url) {
             if (!url || typeof url !== 'string' || url.indexOf('drive.google.com') === -1) return '';
             const m = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/) || url.match(/[?&]id=([A-Za-z0-9_-]+)/);
@@ -10584,243 +10250,6 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
         function gtbDrivePreviewUrl(url) {
             const id = gtbDriveId(url);
             return id ? ('https://drive.google.com/file/d/' + id + '/preview') : '';
-        }
-
-        // ----- Admin upload form -----
-        function gtbAdminSetProgress(pct, label) {
-            const wrap = document.getElementById('admProgressWrap');
-            const bar = document.getElementById('admProgressBar');
-            const lab = document.getElementById('admProgressLabel');
-            if (wrap) wrap.style.display = 'block';
-            if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
-            if (lab) lab.textContent = label || ('Uploading... ' + pct + '%');
-        }
-        function gtbAdminHideProgressSoon() {
-            setTimeout(() => { const w = document.getElementById('admProgressWrap'); if (w) w.style.display = 'none'; }, 1600);
-        }
-        function gtbFmtSize(bytes) {
-            const n = Number(bytes || 0);
-            if (n >= 1e9) return (n / 1e9).toFixed(2) + ' GB';
-            if (n >= 1e6) return (n / 1e6).toFixed(1) + ' MB';
-            if (n >= 1e3) return (n / 1e3).toFixed(1) + ' KB';
-            return n + ' B';
-        }
-
-        window.gtbAdminTypeChanged = function () {
-            const type = document.getElementById('admType')?.value || 'announcement';
-            const annFields = document.getElementById('admAnnounceFields');
-            const authorRow = document.getElementById('admAuthorRow');
-            const authorLabel = document.getElementById('admAuthorLabel');
-            const descLabel = document.getElementById('admDescLabel');
-            const desc = document.getElementById('admDesc');
-            if (annFields) annFields.hidden = type !== 'announcement';
-            if (authorRow) authorRow.style.display = type === 'announcement' ? 'none' : '';
-            if (authorLabel) authorLabel.textContent = type === 'book' ? '* Author / Barreessaa' : '* Speaker / Dubbataa';
-            if (descLabel) descLabel.textContent = type === 'announcement' ? 'Beeksisa / Body' : 'Ibsa / Description';
-            if (desc) desc.placeholder = type === 'announcement' ? 'Beeksisa barreessi...' : 'Ibsa barreessi...';
-        };
-
-        window.gtbAdminSourceChanged = function () {
-            const src = document.querySelector('input[name="admSource"]:checked')?.value || 'file';
-            const f = document.getElementById('admFileRow');
-            const u = document.getElementById('admUrlRow');
-            if (f) f.hidden = src !== 'file';
-            if (u) u.hidden = src !== 'url';
-        };
-
-        function gtbAdminLocalStore() {
-            try { return JSON.parse(localStorage.getItem('gtb_admin_local') || '[]'); } catch (e) { return []; }
-        }
-        function gtbMergeAdminLocalItems() {
-            const stored = gtbAdminLocalStore();
-            let changed = false;
-            stored.forEach(entry => {
-                const item = entry && entry.item;
-                if (!item || !item.id) return;
-                if (entry.type === 'book' && !books.some(b => b.id === item.id)) { books.unshift(item); changed = true; }
-                if (entry.type === 'announcement' && !announcementsList.some(a => a.id === item.id)) { announcementsList.unshift(item); changed = true; }
-                if (entry.type === 'media' && !mediaItems.some(m => m.id === item.id)) { mediaItems.unshift(item); changed = true; }
-            });
-            if (changed) { renderAllContent(); if (gtbAdminIsUnlocked()) gtbRenderAdminManage(); }
-            return changed;
-        }
-
-        window.gtbAdminSubmit = async function () {
-            if (!gtbAdminIsUnlocked()) { showToast('Admin page cufameera — password galchi.'); return; }
-            const msg = document.getElementById('admUploadMsg');
-            const btn = document.getElementById('admUploadBtn');
-            const type = document.getElementById('admType')?.value || 'announcement';
-            const title = (document.getElementById('admTitle')?.value || '').trim();
-            const author = (document.getElementById('admAuthor')?.value || '').trim();
-            const language = document.getElementById('admLanguage')?.value || 'English';
-            const category = document.getElementById('admCategory')?.value || '';
-            const desc = (document.getElementById('admDesc')?.value || '').trim();
-            const eventDate = (document.getElementById('admEventDate')?.value || '').trim();
-            const location = (document.getElementById('admLocation')?.value || '').trim();
-            const source = document.querySelector('input[name="admSource"]:checked')?.value || 'file';
-            const setMsg = (t, isErr) => { if (msg) { msg.textContent = t; msg.className = isErr ? 'adm-status-no' : 'adm-status-ok'; } };
-            if (!title) { setMsg('Mata-duree galchi (Title is required).', true); document.getElementById('admTitle')?.focus(); return; }
-            if (type !== 'announcement' && !author) { setMsg('Author / Speaker galchi.', true); document.getElementById('admAuthor')?.focus(); return; }
-            if (btn) btn.disabled = true;
-            setMsg('Upload ta\'aa jira...');
-            try {
-                let fileUrl = '';
-                const file = document.getElementById('admFileInput')?.files?.[0] || null;
-                if (source === 'file') {
-                    if (file) {
-                        gtbAdminSetProgress(2, 'Google Drive irratti upload ta\'aa jira: ' + file.name);
-                        const up = await gtbDriveUploadFile(file, pct => gtbAdminSetProgress(pct, 'Google Drive... ' + pct + '% — ' + file.name));
-                        fileUrl = up.webContentLink;
-                    }
-                } else {
-                    const raw = (document.getElementById('admUrlInput')?.value || '').trim();
-                    if (raw) fileUrl = gtbNormalizeDriveLink(raw);
-                }
-                if ((type === 'book' || type === 'audio' || type === 'video') && !fileUrl) {
-                    throw new Error('File filadhu (device irraa) yookiin Google Drive link paste godhi.');
-                }
-                let coverUrl = (document.getElementById('admCoverUrl')?.value || '').trim();
-                const coverFile = document.getElementById('admCoverFile')?.files?.[0] || null;
-                if (coverFile) {
-                    gtbAdminSetProgress(5, 'Suuraa upload ta\'aa jira...');
-                    const up = await gtbDriveUploadFile(coverFile, pct => gtbAdminSetProgress(pct, 'Cover image... ' + pct + '%'));
-                    coverUrl = 'https://drive.google.com/thumbnail?id=' + up.id + '&sz=w1000';
-                }
-                const base = { createdAt: Date.now(), likesCount: 0, commentsCount: 0, sharesCount: 0 };
-                let collName = '', cacheKey = '', docData = null, localType = '';
-                if (type === 'announcement') {
-                    collName = 'announcements'; cacheKey = 'announcements'; localType = 'announcement';
-                    docData = { ...base, title, body: desc, imageUrl: coverUrl, eventDate, location, category: category || 'Notice', fileUrl };
-                } else if (type === 'book') {
-                    collName = 'books'; cacheKey = 'books'; localType = 'book';
-                    docData = { ...base, title, author, category: category || 'Garaagaraa (Miscellaneous)', language, description: desc, coverImage: coverUrl, downloadUrl: fileUrl };
-                } else {
-                    collName = 'mediaItems'; cacheKey = 'media'; localType = 'media';
-                    docData = { ...base, kind: type, title, speaker: author, language, description: desc, coverImage: coverUrl, mediaUrl: fileUrl };
-                }
-                let docId = '', savedLocally = false;
-                if (isFirebaseConnected && db) {
-                    try {
-                        const ref = await addDoc(collection(db, collName), docData);
-                        docId = ref.id;
-                    } catch (e) {
-                        console.warn('Firestore write failed, saving on this device only:', e);
-                        savedLocally = true;
-                    }
-                } else { savedLocally = true; }
-                const item = { id: docId || ('local_' + Date.now().toString(36)), ...docData };
-                if (savedLocally) {
-                    item._localOnly = true;
-                    const stored = gtbAdminLocalStore();
-                    stored.unshift({ type: localType, item });
-                    try { localStorage.setItem('gtb_admin_local', JSON.stringify(stored)); } catch (e) {}
-                }
-                if (localType === 'book') { if (!books.some(b => b.id === item.id)) books.unshift(item); }
-                else if (localType === 'announcement') { if (!announcementsList.some(a => a.id === item.id)) announcementsList.unshift(item); }
-                else if (!mediaItems.some(m => m.id === item.id)) { mediaItems.unshift(item); }
-                saveOfflineContentCache(cacheKey, localType === 'book' ? books : localType === 'announcement' ? announcementsList : mediaItems);
-                renderAllContent();
-                gtbRenderAdminManage();
-                gtbAdminSetProgress(100, 'Xumurameera ✓');
-                gtbAdminHideProgressSoon();
-                setMsg(savedLocally
-                    ? 'Device kana qofa irratti kuufameera (Firestore write hin milkaa\'amne). Admin help keessatti rules ilaali. Wanti haaraan page irratti mul\'ata.'
-                    : 'Upload milkaa\'eera ✓ — beeksisa/kitaaba/audio/video page irratti mul\'achaa jira.');
-                showToast('Upload milkaa\'eera ✓');
-                const tEl = document.getElementById('admTitle'); if (tEl) tEl.value = '';
-                const dEl = document.getElementById('admDesc'); if (dEl) dEl.value = '';
-                const fEl = document.getElementById('admFileInput'); if (fEl) fEl.value = '';
-                const fi = document.getElementById('admFileInfo'); if (fi) fi.textContent = '';
-            } catch (err) {
-                console.error('Admin upload failed:', err);
-                setMsg('Upload hin milkaa\'amne: ' + (err?.message || err), true);
-                gtbAdminHideProgressSoon();
-            } finally {
-                if (btn) btn.disabled = false;
-            }
-        };
-
-        // ----- Manage / delete -----
-        function gtbAdminUpdateStats() {
-            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-            set('admStatBooks', books.length);
-            set('admStatMedia', mediaItems.length);
-            set('admStatAnn', announcementsList.length);
-        }
-
-        window.gtbRenderAdminManage = function () {
-            gtbAdminUpdateStats();
-            const list = document.getElementById('admManageList');
-            if (!list) return;
-            const q = (document.getElementById('admManageSearch')?.value || '').trim().toLowerCase();
-            const f = document.getElementById('admManageFilter')?.value || 'all';
-            const rows = [];
-            books.forEach(b => rows.push({ collType: 'book', kind: 'book', title: b.title, sub: [b.author, b.category, b.language].filter(Boolean).join(' • '), item: b }));
-            announcementsList.forEach(a => rows.push({ collType: 'announcement', kind: 'announcement', title: a.title, sub: [a.eventDate, a.location].filter(Boolean).join(' • '), item: a }));
-            mediaItems.forEach(m => rows.push({ collType: 'media', kind: m.kind || 'media', title: m.title, sub: [m.speaker, m.language].filter(Boolean).join(' • '), item: m }));
-            const filtered = rows.filter(r => {
-                const matchF = f === 'all' || r.kind === f || r.collType === f;
-                const hay = ((r.title || '') + ' ' + (r.sub || '')).toLowerCase();
-                return matchF && (!q || hay.includes(q));
-            });
-            if (!filtered.length) { list.innerHTML = '<p class="adm-field-note">Wanti upload-ta\'e hin jiru.</p>'; return; }
-            const kindIcon = { book: 'fa-book', announcement: 'fa-bullhorn', audio: 'fa-headphones', video: 'fa-play-circle', media: 'fa-photo-film' };
-            list.innerHTML = filtered.map(r => {
-                const localBadge = r.item._localOnly ? ' · <span style="color:var(--accent-2);font-weight:800;">(device only)</span>' : '';
-                return '<div class="adm-manage-item">' +
-                    '<div><div class="adm-mi-title"><i class="fas ' + (kindIcon[r.kind] || 'fa-file') + '"></i> ' + escapeHtml(r.title || '(no title)') + localBadge + '</div>' +
-                    '<div class="adm-mi-sub">' + escapeHtml(r.sub || '') + '</div></div>' +
-                    '<div class="adm-row">' +
-                    '<button type="button" class="btn btn-secondary" onclick="gtbAdminOpen(\'' + escapeHtml(r.collType) + '\',\'' + escapeHtml(r.item.id) + '\')">Ilaali / Open</button>' +
-                    '<button type="button" class="btn adm-del-btn" onclick="gtbAdminDelete(\'' + escapeHtml(r.collType) + '\',\'' + escapeHtml(r.item.id) + '\')"><i class="fas fa-trash-can"></i> Delete</button>' +
-                    '</div></div>';
-            }).join('');
-        };
-
-        window.gtbAdminOpen = function (collType, id) {
-            try { openItem(collType, id); } catch (e) { console.warn(e); }
-        };
-
-        window.gtbAdminDelete = async function (collType, id) {
-            if (!confirm('Dhuguma balleessuu fedhda? / Delete this item permanently?')) return;
-            try {
-                const stored = gtbAdminLocalStore().filter(x => x.item && x.item.id !== id);
-                localStorage.setItem('gtb_admin_local', JSON.stringify(stored));
-            } catch (e) {}
-            if (collType === 'book') books = books.filter(x => x.id !== id);
-            else if (collType === 'announcement') announcementsList = announcementsList.filter(x => x.id !== id);
-            else mediaItems = mediaItems.filter(x => x.id !== id);
-            if (isFirebaseConnected && db && id && id.indexOf('local_') !== 0) {
-                const collName = collType === 'book' ? 'books' : collType === 'announcement' ? 'announcements' : 'mediaItems';
-                try { await deleteDoc(doc(db, collName, id)); }
-                catch (e) { console.warn('Firestore delete failed:', e); showToast('Firestore irraa balleessuu hin milkaa\'amne — ammas yaali.'); }
-            }
-            saveOfflineContentCache('books', books);
-            saveOfflineContentCache('announcements', announcementsList);
-            saveOfflineContentCache('media', mediaItems);
-            renderAllContent();
-            gtbRenderAdminManage();
-            showToast('Balleeffameera (deleted).');
-        };
-
-        function gtbAdminInit() {
-            const fileInput = document.getElementById('admFileInput');
-            if (fileInput) {
-                fileInput.addEventListener('change', () => {
-                    const f = fileInput.files && fileInput.files[0];
-                    const info = document.getElementById('admFileInfo');
-                    if (info) info.textContent = f ? ('Filatameera: ' + f.name + ' (' + gtbFmtSize(f.size) + ')' + (f.type ? ' — ' + f.type : '')) : '';
-                });
-            }
-            const cid = document.getElementById('driveClientIdInput');
-            if (cid) cid.value = localStorage.getItem('gtb_drive_client_id') || '';
-            const folder = document.getElementById('driveFolderInput');
-            if (folder) folder.value = localStorage.getItem('gtb_drive_folder') || '';
-            gtbDriveUpdateStatus();
-            gtbAdminTypeChanged();
-            gtbAdminSourceChanged();
-            setTimeout(gtbMergeAdminLocalItems, 1200);
-            setInterval(() => { if (currentPageKey === 'admin' && gtbAdminIsUnlocked()) gtbMergeAdminLocalItems(); }, 6000);
         }
 
         // ================= STUDY TOOLS PAGE HELPERS =================
@@ -10878,6 +10307,15 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
             const st = document.getElementById('webFrameStatus');
             if (st) st.textContent = 'Banamaa jira: ' + url + ' — website tokko tokko app keessatti banuu dida; yoo akkas ta\'e badhaasa "open outside" fayyadami.';
         }
+        window.gtbWebFullscreen = function () {
+            const wrap = document.getElementById('webFrameWrap');
+            if (!wrap) return;
+            try {
+                if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+                if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => {});
+                else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
+            } catch (e) {}
+        };
         window.gtbWebGo = function () { gtbWebLoad(gtbWebNormalize(document.getElementById('webUrlInput')?.value || '')); };
         window.gtbWebReload = function () { const f = document.getElementById('webFrame'); if (f) f.src = gtbWebCurrent; };
         window.gtbWebHome = function () { gtbWebLoad('https://en.wikipedia.org'); };
@@ -10944,13 +10382,14 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
                         'google_translate_element'
                     );
                     gtbGInitDone = true;
+                    if (typeof gtbScheduleGoogleComboPopulate === 'function') gtbScheduleGoogleComboPopulate();
                     const st = document.getElementById('gtStatus');
                     if (st) st.textContent = 'Google Translate qophaa\'eera — afaan filadhu.';
                 }
             } catch (e) { console.warn('Google Translate init:', e); }
         };
         function gtbLoadGoogleTranslate() {
-            if (gtbGInitDone) return;
+            if (gtbGInitDone) { if (typeof gtbScheduleGoogleComboPopulate === 'function') gtbScheduleGoogleComboPopulate(); return; }
             if (window.google && google.translate) { window.gtbGTranslateInit(); return; }
             if (document.querySelector('script[src*="translate_a/element.js"]')) return;
             const sc = document.createElement('script');
@@ -11024,7 +10463,15 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
                 if (output) output.value = res;
                 if (st) st.textContent = 'Hiikameera ✓';
             } catch (e) {
-                if (st) st.textContent = 'Hiikkaan hin milkaa\'amne (' + (e?.message || e) + '). Internet bani yookiin Google Translate fayyadami.';
+                try {
+                    const from2 = document.getElementById('xlateFrom')?.value || 'en';
+                    const to2 = document.getElementById('xlateTo')?.value || 'om';
+                    const res2 = await gtbGoogleGtxTranslate(text, from2, to2);
+                    if (output) output.value = res2;
+                    if (st) st.textContent = 'Hiikameera ✓ (Google)';
+                } catch (e2) {
+                    if (st) st.textContent = 'Hiikkaan hin milkaa\'amne (' + (e2?.message || e2) + '). Internet bani yookiin Google Translate fayyadami.';
+                }
             }
         };
         window.gtbTextSwap = function () {
@@ -11053,19 +10500,99 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
             gtbSpeaking = true;
         };
 
-        // ================= PAGE SWITCHER WRAPPER (admin/tools/browser/translate hooks) =================
+        // ================= ALL WORLD LANGUAGES (Google Translate) =================
+        // Fallback list used until the official Google widget loads; the widget's own
+        // language menu contains every language Google Translate supports, and we
+        // copy that full list into our selector as soon as it appears.
+        const GT_ALL_LANGS = [
+            ['af', 'Afrikaans'], ['sq', 'Albanian (Shqip)'], ['am', 'Amharic (አማርኛ)'], ['ar', 'Arabic (العربية)'],
+            ['hy', 'Armenian'], ['az', 'Azerbaijani'], ['eu', 'Basque'], ['be', 'Belarusian'], ['bn', 'Bengali'],
+            ['bs', 'Bosnian'], ['bg', 'Bulgarian'], ['ca', 'Catalan'], ['ceb', 'Cebuano'], ['ny', 'Chichewa'],
+            ['zh-CN', 'Chinese (Simplified)'], ['zh-TW', 'Chinese (Traditional)'], ['co', 'Corsican'],
+            ['hr', 'Croatian'], ['cs', 'Czech'], ['da', 'Danish'], ['nl', 'Dutch'], ['en', 'English'],
+            ['eo', 'Esperanto'], ['et', 'Estonian'], ['tl', 'Filipino'], ['fi', 'Finnish'], ['fr', 'French'],
+            ['fy', 'Frisian'], ['gl', 'Galician'], ['ka', 'Georgian'], ['de', 'German'], ['el', 'Greek'],
+            ['gu', 'Gujarati'], ['ht', 'Haitian Creole'], ['ha', 'Hausa'], ['haw', 'Hawaiian'], ['he', 'Hebrew'],
+            ['hi', 'Hindi'], ['hmn', 'Hmong'], ['hu', 'Hungarian'], ['is', 'Icelandic'], ['ig', 'Igbo'],
+            ['id', 'Indonesian'], ['ga', 'Irish'], ['it', 'Italian'], ['ja', 'Japanese'], ['jv', 'Javanese'],
+            ['kn', 'Kannada'], ['kk', 'Kazakh'], ['km', 'Khmer'], ['ko', 'Korean'], ['ku', 'Kurdish'],
+            ['ky', 'Kyrgyz'], ['lo', 'Lao'], ['la', 'Latin'], ['lv', 'Latvian'], ['lt', 'Lithuanian'],
+            ['lb', 'Luxembourgish'], ['mk', 'Macedonian'], ['mg', 'Malagasy'], ['ms', 'Malay'],
+            ['ml', 'Malayalam'], ['mt', 'Maltese'], ['mi', 'Maori'], ['mr', 'Marathi'], ['mn', 'Mongolian'],
+            ['my', 'Burmese (Myanmar)'], ['ne', 'Nepali'], ['no', 'Norwegian'], ['om', 'Afaan Oromoo'],
+            ['ps', 'Pashto'], ['fa', 'Persian'], ['pl', 'Polish'], ['pt', 'Portuguese'], ['pa', 'Punjabi'],
+            ['ro', 'Romanian'], ['ru', 'Russian'], ['sm', 'Samoan'], ['gd', 'Scots Gaelic'], ['sr', 'Serbian'],
+            ['st', 'Sesotho'], ['sn', 'Shona'], ['sd', 'Sindhi'], ['si', 'Sinhala'], ['sk', 'Slovak'],
+            ['sl', 'Slovenian'], ['so', 'Somali'], ['es', 'Spanish'], ['su', 'Sundanese'], ['sw', 'Swahili'],
+            ['sv', 'Swedish'], ['tg', 'Tajik'], ['ta', 'Tamil'], ['te', 'Telugu'], ['th', 'Thai'],
+            ['ti', 'Tigrinya (ትግርኛ)'], ['tr', 'Turkish'], ['uk', 'Ukrainian'], ['ur', 'Urdu'],
+            ['uz', 'Uzbek'], ['vi', 'Vietnamese'], ['cy', 'Welsh'], ['xh', 'Xhosa'], ['yi', 'Yiddish'],
+            ['yo', 'Yoruba'], ['zu', 'Zulu']
+        ];
+
+        function gtbFillLangSelect(sel, pairs, selected) {
+            if (!sel) return;
+            const current = selected || sel.value || '';
+            sel.innerHTML = pairs.map(p => '<option value="' + escapeHtml(p[0]) + '">' + escapeHtml(p[1]) + '</option>').join('');
+            if (current && pairs.some(p => p[0] === current)) sel.value = current;
+        }
+
+        let gtbLangsFilled = false;
+        function gtbPopulateLangSelects() {
+            if (gtbLangsFilled) return;
+            gtbLangsFilled = true;
+            const saved = localStorage.getItem('gtb_xlate_lang') || '';
+            gtbFillLangSelect(document.getElementById('gtLangSelect'), GT_ALL_LANGS, saved || 'en');
+            gtbFillLangSelect(document.getElementById('xlateFrom'), GT_ALL_LANGS, 'en');
+            gtbFillLangSelect(document.getElementById('xlateTo'), GT_ALL_LANGS, 'om');
+        }
+
+        let gtbComboPopulateTries = 0;
+        function gtbPopulateFromGoogleCombo() {
+            const combo = document.querySelector('.goog-te-combo');
+            const sel = document.getElementById('gtLangSelect');
+            if (!combo || !sel || !combo.options || combo.options.length < 20) return false;
+            const pairs = [...combo.options].filter(o => o.value).map(o => [o.value, o.textContent.trim()]);
+            const current = sel.value || localStorage.getItem('gtb_xlate_lang') || 'en';
+            gtbFillLangSelect(sel, pairs, current);
+            const st = document.getElementById('gtStatus');
+            if (st && gtbComboPopulateTries >= 2) {
+                st.textContent = 'Afaan addunyaa hunda (' + pairs.length + ') qophaa\'eera — filadhu.';
+            }
+            return true;
+        }
+        function gtbScheduleGoogleComboPopulate() {
+            gtbComboPopulateTries = 0;
+            const attempt = () => {
+                gtbComboPopulateTries += 1;
+                if (gtbPopulateFromGoogleCombo()) return;
+                if (gtbComboPopulateTries < 10) setTimeout(attempt, 800);
+            };
+            setTimeout(attempt, 600);
+        }
+
+        async function gtbGoogleGtxTranslate(text, from, to) {
+            const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + encodeURIComponent(from) +
+                '&tl=' + encodeURIComponent(to) + '&dt=t&q=' + encodeURIComponent(text.slice(0, 1900));
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('Google translate HTTP ' + res.status);
+            const j = await res.json();
+            if (!j || !j[0]) throw new Error('Google translate failed');
+            return j[0].map(seg => seg[0] || '').join('');
+        }
+
+        gtbPopulateLangSelects();
+
+
+        // ================= PAGE SWITCHER WRAPPER (tools/browser/translate hooks) =================
         const gtbOrigSwitchMainPage = window.switchMainPage;
         window.switchMainPage = function (pageKey) {
             const result = gtbOrigSwitchMainPage(pageKey);
             try {
-                if (pageKey === 'admin') {
-                    if (gtbAdminIsUnlocked()) gtbAdminShowPanel();
-                    gtbMergeAdminLocalItems();
-                    gtbRenderAdminManage();
-                }
                 if (pageKey === 'browser' && !gtbWebLoaded) gtbWebLoad('https://en.wikipedia.org');
                 if (pageKey === 'translate') {
                     gtbLoadGoogleTranslate();
+                    if (typeof gtbScheduleGoogleComboPopulate === 'function') gtbScheduleGoogleComboPopulate();
                     const saved = localStorage.getItem('gtb_xlate_lang');
                     const sel = document.getElementById('gtLangSelect');
                     if (saved && sel) sel.value = saved;
@@ -11074,7 +10601,6 @@ match /mediaItems/{id}   { allow read: if true; allow write: if request.auth != 
             return result;
         };
 
-        gtbAdminInit();
         gtbWebInit();
 
         // Initial Boot
