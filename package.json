@@ -1,0 +1,14 @@
+{
+  "name": "gtb-school-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive GTBCSS learning platform with Supabase Auth and Postgres social features",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check supabase-backend.js && node --check educational-tools.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
